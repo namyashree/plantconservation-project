@@ -41,6 +41,7 @@ fast-forward merge would otherwise be possible.
 7. Create a lightweight tag named v1.0
 git tag v1.0
 git tag
+git tag -a <v2.0>-m "message"
 This creates a lightweight tag at the current commit. To tag a particular commit instead, use git tag v1.0 .
 8. Cherry-pick a range of commits from source-branch
 git log --oneline source-branch

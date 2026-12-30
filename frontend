@@ -49,6 +49,9 @@ First inspect the commits on source-branch and identify the first and last commi
 includes the oldest commit itself. Run the cherry-pick while on the branch that should receive those commits.
 9. View details of a specific commit
 git show <commit-id>
+git show --no-patch id
+gitt log -1 id
+git show --format=fuller id
 git show displays the commit message, author, author date, changed files, and the changes introduced by that
 commit.
 10. List commits by JohnDoe during 2023

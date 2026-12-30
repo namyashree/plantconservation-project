@@ -1,0 +1,178 @@
+
+1. Student Management System — Merge
+Requirement: login and student registration files in master; subject marks and average in feature-branch; merge feature-branch
+into master.
+Create repository and master files
+mkdir StudentManagement
+cd StudentManagement
+git init -b master
+# login.py
+USERNAME = "admin"
+PASSWORD = "1234"
+user = input("Enter username: ")
+password = input("Enter password: ")
+if user == USERNAME and password == PASSWORD:
+print("Login successful")
+else:
+print("Invalid username or password")
+# student_registration.py
+name = input("Enter student name: ")
+usn = input("Enter USN: ")
+department = input("Enter department: ")
+semester = input("Enter semester: ")
+phone = input("Enter phone number: ")
+print("Name:", name)
+print("USN:", usn)
+print("Department:", department)
+print("Semester:", semester)
+print("Phone:", phone)
+git add login.py student_registration.py
+git commit -m "Add login and student registration"
+Create feature-branch and marks file
+git switch -c feature-branch
+# marks_collection.py
+subjects = ["Python", "Data Structures", "DBMS", "Networks"]
+marks = []
+for subject in subjects:
+mark = float(input("Enter marks for " + subject + ": "))
+marks.append(mark)
+total = sum(marks)
+average = total / len(marks)
+print("Subject-wise marks:")
+for subject, mark in zip(subjects, marks):
+print(subject, ":", mark)
+print("Total:", total)
+print("Average:", round(average, 2))
+git add marks_collection.py
+git commit -m "Add subject marks and average calculation"
+git switch master
+git merge feature-branch
+git status
+git log --oneline --graph --all
+After merge, master contains all three files. Git may use a fast-forward merge when master has not advanced since the feature
+branch was created.
+
+
+Git Practical Programs and Commands Page 5
+3. Employee Details — GitHub Push and Clone
+Requirement: employee details in master; weekly wage to monthly salary conversion in feature-branch; push both branches and
+clone.
+Create master and employee file
+mkdir EmployeeManagement
+cd EmployeeManagement
+git init -b master
+# employee_details.py
+name = input("Enter employee name: ")
+employee_id = input("Enter employee ID: ")
+phone = input("Enter phone number: ")
+print("Name:", name)
+print("Employee ID:", employee_id)
+print("Phone:", phone)
+git add employee_details.py
+git commit -m "Add employee details"
+git switch -c feature-branch
+Create salary conversion file in feature-branch
+# salary_conversion.py
+weekly_wage = float(input("Enter weekly wage: "))
+monthly_salary = weekly_wage * 52 / 12
+print("Weekly wage:", weekly_wage)
+print("Estimated monthly salary:", round(monthly_salary, 2))
+git add salary_conversion.py
+git commit -m "Add weekly wage to monthly salary conversion"
+This estimates monthly salary using 52 weeks divided by 12 months.
+Create empty GitHub repository and push
+• On GitHub choose New repository and name it EmployeeManagement.
+• For this exercise, do not add a README, .gitignore or licence during creation.
+• Copy the HTTPS URL. Replace YOUR-USERNAME in the command below.
+git remote add origin https://github.com/YOUR-USERNAME/EmployeeManagement.git
+git remote -v
+git push -u origin master
+git push -u origin feature-branch
+Clone remote repository
+cd ..
+git clone https://github.com/YOUR-USERNAME/EmployeeManagement.git
+cd EmployeeManagement
+git branch -a
+git log --oneline --graph --all
+The branch selector on GitHub lets you view master and feature-branch separately. To check out the feature branch after cloning,
+use git switch --track origin/feature-branch if it is not already local
+
+
+Git Practical Programs and Commands Page 7
+5. Addition and Subtraction — Merge with Custom Message
+Requirement: addition.py in master and subtraction.py in feature-branch; merge with a custom message and show history.
+Create master and addition.py
+mkdir ArithmeticProject
+cd ArithmeticProject
+git init -b master
+# addition.py
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+print("Sum =", a + b)
+git add addition.py
+git commit -m "Add two numbers"
+git switch -c feature-branch
+Create subtraction.py in feature-branch
+# subtraction.py
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+print("Difference =", a - b)
+git add subtraction.py
+git commit -m "Subtract two numbers"
+Create a new master commit and merge
+git switch master
+echo "Arithmetic practical" > README.txt
+git add README.txt
+git commit -m "Add project description"
+git merge --no-ff feature-branch -m "Merge addition and subtraction programs"
+--no-ff forces a merge commit, so the custom message and merge node appear in the graph.
+Show history and run programs
+git status
+git log --oneline --graph --all
+git log --oneline --decorate
+python addition.py
+python subtraction.py
+In VS Code, open the project folder, edit and save the Python files, then run these Git commands in the integrated terminal with
+Git Bash selected
+
+6. Student Details and Student Login — Push Separate Branches
+Requirement: student name, USN and average mark in master; student login in feature-branch; push both branches separately.
+Create master and student_details.py
+mkdir StudentRecords
+cd StudentRecords
+git init -b master
+# student_details.py
+name = input("Enter student name: ")
+usn = input("Enter USN: ")
+average = float(input("Enter average mark: "))
+print("Name:", name)
+print("USN:", usn)
+print("Average mark:", average)
+git add student_details.py
+git commit -m "Add student details collection"
+git switch -c feature-branch
+Create student_login.py in feature-branch
+# student_login.py
+saved_usn = "4AL25CS001"
+saved_password = "student123"
+usn = input("Enter USN: ")
+password = input("Enter password: ")
+if usn == saved_usn and password == saved_password:
+print("Student login successful")
+else:
+print("Invalid USN or password")
+This is only a simple practical demonstration. Real applications should not store passwords in plain text.
+git add student_login.py
+git commit -m "Add student login form"
+Create empty GitHub repository and push both branches
+Create a new empty GitHub repository named StudentRecords, copy its HTTPS URL, and replace YOUR-USERNAME:
+git remote add origin https://github.com/YOUR-USERNAME/StudentRecords.git
+git remote -v
+git push -u origin master
+git push -u origin feature-branch
+Verify remote branches
+git branch -a
+git log --oneline --graph --all
+On GitHub, use the branch dropdown. master contains student_details.py; feature-branch contains student_login.py and the
+common history inherited from master. Do not merge if the requirement is to keep the files on separate branches.
+Git Practical Programs and Commands Page 9

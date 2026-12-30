@@ -1,0 +1,66 @@
+
+ Initialize a repository, create a file, stage it, and commit
+mkdir GitPractice
+cd GitPractice
+git init
+echo "This is my first file" > demo.txt
+git add demo.txt
+git commit -m "Add demo file"
+git status
+git init creates a new repository. git add stages the file, and git commit saves the staged changes in the repository.
+2. Create feature-branch, switch to master, and merge
+git branch feature-branch
+git switch master
+git merge feature-branch
+If your repository uses the branch name main instead of master, use git switch main. The feature branch should
+contain commits before merging if you want new changes to be merged.
+3. Stash changes, switch branches, and apply the stash
+git stash
+git switch master
+git switch feature-branch
+git stash apply
+git stash temporarily saves tracked working changes. Switch to the required branch, then apply restores the saved
+changes but keeps the stash entry. Use git stash pop if you want to apply and remove the stash entry.
+4. Clone a remote repository
+git clone https://github.com/username/repository-name.git
+cd repository-name
+Replace the URL with the actual remote repository URL. Cloning downloads the repository and its commit history
+to your computer.
+5. Fetch remote changes and rebase the local branch
+git fetch origin
+git switch feature-branch
+git rebase origin/feature-branch
+This updates remote-tracking information, switches to the local feature branch, and replays its local commits on top
+of the latest origin/feature-branch. If the remote branch has a different name, use that exact remote-tracking
+branch.
+6. Merge feature-branch into master with a custom merge commit message
+git switch master
+git merge --no-ff -m "Merge feature-branch into master" feature-branch
+The -m option supplies the merge commit message. --no-ff ensures a merge commit is created, even when a
+fast-forward merge would otherwise be possible.
+7. Create a lightweight tag named v1.0
+git tag v1.0
+git tag
+This creates a lightweight tag at the current commit. To tag a particular commit instead, use git tag v1.0 .
+8. Cherry-pick a range of commits from source-branch
+git log --oneline source-branch
+git cherry-pick <oldest-commit-id>^..<newest-commit-id>
+First inspect the commits on source-branch and identify the first and last commit IDs in the required range. The ^
+includes the oldest commit itself. Run the cherry-pick while on the branch that should receive those commits.
+9. View details of a specific commit
+git show <commit-id>
+git show displays the commit message, author, author date, changed files, and the changes introduced by that
+commit.
+10. List commits by JohnDoe during 2023
+git log --author="JohnDoe" --since="2023-01-01" --until="2023-12-31 23:59:59"
+This filters the log by author and date range. The author text must match the name or email recorded in the
+commits.
+11. Display the last five commits
+git log -5 --oneline
+This displays the five most recent commits in a compact one-line format. Use git log -5 if full commit details are
+required.
+12. Undo the changes introduced by commit abc123
+git revert abc123
+git revert creates a new commit that reverses the changes made by abc123; it does not delete the original commit.
+If an editor opens, save and close it to complete the revert. Resolve any conflicts if Git reports them.
+Useful exam note: If Git says that the branch does not exist, check branch names with git branch. If your default branch is
